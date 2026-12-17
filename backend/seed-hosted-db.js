@@ -51,7 +51,8 @@ WHERE NOT EXISTS (SELECT 1 FROM pagina_quienes_somos WHERE id = 1);
 (async () => {
   try {
     await client.connect();
-    if (seedSql) await client.query(seedSql);
+    const existing = await client.query('SELECT COUNT(*)::int AS n FROM productos');
+    if (Number(existing.rows[0].n) === 0 && seedSql) await client.query(seedSql);
     await client.query(extrasSql);
     const counts = await client.query(`
       SELECT
