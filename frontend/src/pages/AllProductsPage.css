@@ -1,0 +1,245 @@
+/* ═══════════════════════════════════════════════════
+   ALL PRODUCTS PAGE — Estética Kawaii & E-Commerce Layout
+   ═══════════════════════════════════════════════════ */
+
+.all-products-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 30px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+/* Sidebar de filtros */
+.filters-sidebar {
+  background: white;
+  border: 3px solid #4A3F6B;
+  border-radius: 30px;
+  padding: 24px;
+  box-shadow: 8px 8px 0px #4A3F6B;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sidebar-header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: #4A3F6B;
+  border-bottom: 2.5px dashed #FFB7D5;
+  padding-bottom: 12px;
+}
+
+.filter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 750;
+  font-size: 0.95rem;
+  color: #4A3F6B;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Buscador Sidebar */
+.sidebar-search-container {
+  position: relative;
+  background: #F8FAFC;
+  border: 2px solid #4A3F6B;
+  border-radius: 20px;
+  padding: 2px 6px;
+  display: flex;
+  align-items: center;
+}
+
+.sidebar-search-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #4A3F6B;
+  padding: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.sidebar-search-input::placeholder {
+  color: rgba(74, 63, 107, 0.45);
+}
+
+/* Botones Ordenar */
+.sort-buttons-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sort-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #F8FAFC;
+  border: 2px solid #E2E8F0;
+  color: #64748B;
+  padding: 10px;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sort-btn:hover {
+  border-color: #FFB7D5;
+  color: #4A3F6B;
+  background: rgba(255, 183, 213, 0.1);
+}
+
+.sort-btn.active {
+  border-color: #4A3F6B;
+  background: #FFB7D5;
+  color: #4A3F6B;
+  box-shadow: 3px 3px 0px #4A3F6B;
+  transform: translate(-1px, -1px);
+}
+
+/* Lista Categorías */
+.categories-filter-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.categories-filter-list::-webkit-scrollbar {
+  width: 6px;
+}
+.categories-filter-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.categories-filter-list::-webkit-scrollbar-thumb {
+  background: #E2E8F0;
+  border-radius: 10px;
+}
+
+.category-filter-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: #64748B;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.category-filter-btn:hover {
+  background: rgba(255, 183, 213, 0.1);
+  color: #4A3F6B;
+}
+
+.category-filter-btn.active {
+  background: #FFB7D5;
+  color: #4A3F6B;
+  font-weight: 750;
+  border: 1.5px solid #4A3F6B;
+}
+
+/* Botón Limpiar Todo */
+.clear-all-filters-btn {
+  background: #EF4444;
+  color: white;
+  border: 2px solid #4A3F6B;
+  border-radius: 15px;
+  padding: 10px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+  box-shadow: 3px 3px 0px #4A3F6B;
+  transition: all 0.15s ease;
+  text-align: center;
+}
+
+.clear-all-filters-btn:hover {
+  background: #DC2626;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #4A3F6B;
+}
+
+/* Grid y Resultados */
+.products-results-area {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.results-header-kawaii {
+  background: linear-gradient(to right, #B1A2D8, #DED0EA, #FFB7D5);
+  border: 3px solid #4A3F6B;
+  border-radius: 30px;
+  padding: 18px 24px;
+  box-shadow: 6px 6px 0px #4A3F6B;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.results-title-info h2 {
+  font-family: 'Quicksand', sans-serif;
+  color: white;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.results-badge {
+  display: inline-block;
+  background: white;
+  border: 1.5px solid #4A3F6B;
+  color: #4A3F6B;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 10px;
+  margin-top: 4px;
+}
+
+.kitty-smile {
+  font-weight: bold;
+  color: white;
+  font-size: 1.1rem;
+}
+
+.results-grid-container {
+  background: rgba(255, 255, 255, 0.4);
+  border: 3.5px dashed #FFB7D5;
+  border-radius: 35px;
+  padding: 24px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .all-products-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

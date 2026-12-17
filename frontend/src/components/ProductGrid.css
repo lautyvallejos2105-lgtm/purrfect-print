@@ -1,0 +1,130 @@
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2rem;
+  width: 100%;
+}
+
+/* Skeleton Loading State */
+.skeleton-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 380px;
+}
+
+.skeleton-image {
+  height: 200px;
+  background-color: #f1f5f9;
+  width: 100%;
+}
+
+.skeleton-info {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 0.75rem;
+}
+
+.skeleton-text {
+  background-color: #e2e8f0;
+  border-radius: 4px;
+}
+
+.skeleton-text.category {
+  width: 30%;
+  height: 12px;
+}
+
+.skeleton-text.title {
+  width: 85%;
+  height: 20px;
+}
+
+.skeleton-text.price {
+  width: 50%;
+  height: 18px;
+}
+
+.skeleton-btn {
+  width: 100%;
+  height: 44px;
+  background-color: #e2e8f0;
+  border-radius: 8px;
+  margin-top: auto;
+}
+
+/* Pulsing effect keyframes */
+.pulsing {
+  position: relative;
+  overflow: hidden;
+}
+
+.pulsing::after {
+  content: '';
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.4) 40%,
+    rgba(255, 255, 255, 0.5) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Catalog Empty State */
+.catalog-empty-state {
+  text-align: center;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 4rem 2rem;
+  max-width: 500px;
+  margin: 2rem auto;
+  box-shadow: 0 4px 12px rgba(0, 31, 63, 0.03);
+}
+
+.empty-state-icon {
+  width: 56px;
+  height: 56px;
+  background-color: rgba(255, 133, 27, 0.1);
+  color: var(--color-secondary, #FF851B);
+  font-size: 1.75rem;
+  font-weight: 800;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem auto;
+}
+
+.catalog-empty-state h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-primary, #001F3F);
+  margin: 0 0 0.5rem 0;
+  text-transform: uppercase;
+}
+
+.catalog-empty-state p {
+  color: #74777f;
+  font-size: 0.95rem;
+  margin: 0;
+  line-height: 1.5;
+}

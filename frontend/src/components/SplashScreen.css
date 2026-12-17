@@ -1,0 +1,98 @@
+/* ═══════════════════════════════════════════
+   SPLASH SCREEN — Optimizado para toda gama
+═══════════════════════════════════════════ */
+
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #5B21B6 0%, #2D1B69 55%, #1a0f3d 100%);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  /* Fuerza la pantalla a su propio layer de GPU */
+  transform: translateZ(0);
+  will-change: opacity;
+  transition: opacity 0.7s ease;
+}
+
+.splash-screen.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Estrellas (solo CSS, cero JS en loop) ── */
+.stars-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Layer propio de GPU para no afectar el video */
+  transform: translateZ(0);
+  contain: strict;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  /* Animación solo de opacity — mucho más barata que scale */
+  animation: starPulse var(--dur, 3s) var(--delay, 0s) infinite alternate ease-in-out;
+  opacity: 0;
+  /* GPU layer propio */
+  will-change: opacity;
+}
+
+@keyframes starPulse {
+  0%   { opacity: 0.08; }
+  100% { opacity: 0.75; }
+}
+
+/* ── Logo: wrapper con mix-blend-mode ── */
+.splash-logo-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(480px, 80vw);
+  opacity: 0;
+  transform: scale(0.92) translateY(12px);
+  /* GPU layer propio, separado de las estrellas */
+  will-change: opacity, transform;
+  transition:
+    opacity  0.5s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  /* glow suave alrededor del logo */
+  filter: drop-shadow(0 0 24px rgba(192, 162, 255, 0.55));
+}
+
+.splash-logo-wrap.visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* ── Video: mix-blend-mode elimina fondo gris SIN JS de píxeles ── */
+.splash-video {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: transparent;
+}
+
+
+/* ── Botón saltar ── */
+.splash-skip {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 3;
+  padding: 8px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.splash-skip:hover {
+  background: rgba(255, 255, 255, 0.25);
+}

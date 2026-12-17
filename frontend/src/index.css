@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@300;400;600;800&family=Quicksand:wght@400;700&display=swap');
+@import "tailwindcss";
+@import './pages/CartPage.css';
+@import './components/Navbar.css';
+@import './components/ProductCard.css';
+@import './components/ProductGrid.css';
+
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-primary: #001F3F;
+  --color-primary-container: #002d54;
+  --color-on-primary: #ffffff;
+  
+  --color-secondary: #FF851B;
+  --color-secondary-container: #fb7800;
+  --color-on-secondary: #ffffff;
+  
+  --color-navy: #001F3F;
+  --color-safety-orange: #FF851B;
+  
+  --color-tertiary: #005235;
+  --color-tertiary-container: #006d47;
+  
+  --color-surface: #f7fafc;
+  --color-surface-container: #ebeef0;
+  --color-surface-container-low: #f1f4f6;
+  --color-surface-container-high: #e5e9eb;
+  
+  --color-outline: #737785;
+  --color-outline-variant: #c3c6d6;
+}
+
+/* ─── Variables del tema Kawaii (página original) ─────────── */
+:root {
+  --bg-pink: #FFDDEE;
+  --bg-purple: #E2D9F3;
+  --primary-pink: #FFB7D5;
+  --primary-purple: #B8A9D9;
+  --dark-purple: #4A3F6B;
+  --text-kawaii: #4A3F6B;
+  --card-white: #FFFFFF;
+  --border-kawaii: 3px;
+  --hot-pink: #FF69B4;
+}
+
+@layer base {
+  body {
+    @apply text-slate-900 antialiased;
+    background: transparent;
+  }
+}
+
+/* Maintain styles for custom CSS files we created earlier */

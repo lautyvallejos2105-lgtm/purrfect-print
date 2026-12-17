@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PurrfectPrint — Panel de Control Dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0f14;
+      --surface: #161921;
+      --surface2: #1e222d;
+      --border: #2a2f3d;
+      --accent: #7c5cbf;
+      --accent2: #a07be8;
+      --green: #22c55e;
+      --green-glow: rgba(34,197,94,.25);
+      --red: #ef4444;
+      --yellow: #f59e0b;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --radius: 14px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(124,92,191,.18), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 110%, rgba(124,92,191,.1), transparent);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+      animation: fadeDown .6s ease;
+    }
+
+    .logo {
+      font-size: 2.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #a07be8, #c084fc, #7c5cbf);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -.5px;
+      margin-bottom: 6px;
+    }
+
+    .logo span { -webkit-text-fill-color: var(--text); }
+    header p { color: var(--muted); font-size: .95rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 780px;
+      animation: fadeUp .7s ease .1s both;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .icon.purple { background: rgba(124,92,191,.2); }
+    .icon.teal   { background: rgba(20,184,166,.2); }
+
+    .card-title { font-size: 1.1rem; font-weight: 600; }
+    .card-sub   { font-size: .8rem; color: var(--muted); margin-top: 2px; }
+
+    /* Status badge */
+    .status {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: .82rem; font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      transition: all .3s;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    .status.checking  { background: rgba(100,116,139,.15); color: var(--muted); }
+    .status.checking .dot { background: var(--muted); animation: none; }
+    .status.online    { background: var(--green-glow); color: var(--green); }
+    .status.online .dot { background: var(--green); box-shadow: 0 0 6px var(--green); }
+    .status.offline   { background: rgba(239,68,68,.15); color: var(--red); }
+    .status.offline .dot { background: var(--red); animation: none; }
+
+    .info-row {
+      display: flex; justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .88rem;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { color: var(--muted); }
+    .info-val { font-weight: 500; font-family: 'Courier New', monospace; font-size: .82rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 20px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all .2s;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: .88; transform: scale(1.02); }
+    .btn-ghost {
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--accent2); }
+
+    /* Big launch section */
+    .launch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      width: 100%;
+      max-width: 780px;
+      margin-bottom: 20px;
+      animation: fadeUp .6s ease both;
+      text-align: center;
+    }
+
+    .launch-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+    .launch-desc  { font-size: .88rem; color: var(--muted); margin-bottom: 24px; line-height: 1.6; }
+
+    .steps {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .step {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 20px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: .85rem;
+    }
+    .step-num {
+      width: 24px; height: 24px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .75rem; font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .cmd-block {
+      background: #0a0c11;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-family: 'Courier New', monospace;
+      font-size: .83rem;
+      color: #a0e080;
+      text-align: left;
+      margin-top: 10px;
+      line-height: 1.7;
+    }
+    .cmd-comment { color: var(--muted); }
+
+    footer {
+      margin-top: 48px;
+      color: var(--muted);
+      font-size: .8rem;
+      text-align: center;
+      animation: fadeUp .8s ease .3s both;
+    }
+
+    @keyframes fadeDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeUp   { from { opacity:0; transform:translateY(20px);  } to { opacity:1; transform:translateY(0); } }
+    @keyframes pulse    { 0%,100% { opacity:1; } 50% { opacity:.4; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🐾 PurrfectPrint <span>Dev</span></div>
+  <p>Panel de control de desarrollo local</p>
+</header>
+
+<!-- Launch instructions -->
+<div class="launch-card">
+  <div class="launch-title">🚀 Cómo arrancar el proyecto</div>
+  <div class="launch-desc">
+    Abrí el archivo <strong>iniciar-dev.bat</strong> para lanzar automáticamente backend y frontend.<br/>
+    O ejecutá cada comando manualmente en terminales separadas:
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div>
+        <div style="font-weight:600; margin-bottom:3px;">Backend (Node.js)</div>
+        <div style="color:var(--muted); font-size:.78rem;">Puerto 3001 · Express + MySQL</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div>
+        <div style="font-weight:600; margin-bottom:3px;">Frontend (Vite + React)</div>
+        <div style="color:var(--muted); font-size:.78rem;">Puerto 5174 · React 19 + Tailwind</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cmd-block">
+    <span class="cmd-comment"># Terminal 1 — Backend</span><br/>
+    cd backend<br/>
+    node server.js<br/><br/>
+    <span class="cmd-comment"># Terminal 2 — Frontend</span><br/>
+    cd frontend<br/>
+    npm run dev
+  </div>
+</div>
+
+<!-- Status cards -->
+<div class="grid">
+
+  <!-- Backend card -->
+  <div class="card">
+    <div class="card-header">
+      <div class="icon purple">⚙️</div>
+      <div>
+        <div class="card-title">Backend</div>
+        <div class="card-sub">Node.js · Express · MySQL</div>
+      </div>
+    </div>
+
+    <div class="status checking" id="backend-status">
+      <span class="dot"></span>
+      <span>Verificando...</span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">URL</span>
+      <span class="info-val">http://localhost:3001</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Entry point</span>
+      <span class="info-val">backend/server.js</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Comando</span>
+      <span class="info-val">node server.js</span>
+    </div>
+
+    <a class="btn btn-ghost" href="http://localhost:3001" target="_blank">🔗 Abrir API</a>
+  </div>
+
+  <!-- Frontend card -->
+  <div class="card">
+    <div class="card-header">
+      <div class="icon teal">⚛️</div>
+      <div>
+        <div class="card-title">Frontend</div>
+        <div class="card-sub">Vite · React 19 · Tailwind CSS</div>
+      </div>
+    </div>
+
+    <div class="status checking" id="frontend-status">
+      <span class="dot"></span>
+      <span>Verificando...</span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">URL</span>
+      <span class="info-val">http://localhost:5174</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Entry point</span>
+      <span class="info-val">frontend/src/main.jsx</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Comando</span>
+      <span class="info-val">npm run dev</span>
+    </div>
+
+    <a class="btn btn-primary" href="http://localhost:5174" target="_blank">🌐 Abrir App</a>
+    <a class="btn btn-ghost" href="http://localhost:5174/acceso-privado-purrfect" target="_blank" style="margin-left: 10px;">🔐 Panel Operaciones</a>
+  </div>
+
+</div>
+
+<footer>
+  PurrfectPrint &mdash; Entorno de desarrollo · Última verificación: <span id="last-check">—</span>
+  <br/><br/>
+  <button class="btn btn-ghost" onclick="checkServers()" style="margin:0 auto; display:inline-flex;">
+    🔄 Verificar ahora
+  </button>
+</footer>
+
+<script>
+  function setStatus(elId, state) {
+    const el = document.getElementById(elId);
+    const labels = { online: '✓ Online', offline: '✗ Offline', checking: 'Verificando...' };
+    el.className = 'status ' + state;
+    el.innerHTML = `<span class="dot"></span><span>${labels[state]}</span>`;
+  }
+
+  async function checkServer(url, statusId) {
+    try {
+      // Para saltar restricciones de CORS o bloqueos de localhost, usamos una técnica de carga de imagen si es el frontend, o fetch no-cors para el backend
+      if (url.includes('5174')) {
+        // En Vite, el favicon suele estar en /favicon.ico o simplemente intentamos cargar un recurso estático
+        // Pero para asegurar, podemos usar fetch con no-cors y una señal de aborto reducida
+        const res = await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(3000) });
+        setStatus(statusId, 'online');
+      } else {
+        const res = await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(3000) });
+        setStatus(statusId, 'online');
+      }
+    } catch (e) {
+      // Como a veces el no-cors falla en navegadores modernos desde file://, si la url del frontend falla, podemos intentar cargar una imagen/script
+      if (url.includes('5174')) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => { setStatus(statusId, 'online'); resolve(); };
+          img.onerror = () => {
+            // Incluso si da error de recurso pero responde el servidor, suele significar que está levantado
+            // Pero si el error es de conexión rechazada, no se disparará inmediatamente o dará error directo.
+            // Para estar 100% seguros con Vite, podemos apuntar a un recurso estático conocido o confiar en que si hay respuesta/actividad está online.
+            // Intentemos cargar un script de vite.
+            const script = document.createElement('script');
+            script.src = url + '/@vite/client';
+            script.onload = () => { setStatus(statusId, 'online'); resolve(); };
+            script.onerror = () => { setStatus(statusId, 'offline'); resolve(); };
+            document.head.appendChild(script);
+            setTimeout(() => { script.remove(); }, 2000);
+          };
+          img.src = url + '/favicon.ico';
+        });
+      } else {
+        setStatus(statusId, 'offline');
+      }
+    }
+  }
+
+  async function checkServers() {
+    setStatus('backend-status',  'checking');
+    setStatus('frontend-status', 'checking');
+    document.getElementById('last-check').textContent = new Date().toLocaleTimeString('es-AR');
+    await Promise.all([
+      checkServer('http://localhost:3001', 'backend-status'),
+      checkServer('http://localhost:5174', 'frontend-status'),
+    ]);
+  }
+
+  // Check on load and every 10 seconds
+  checkServers();
+  setInterval(checkServers, 10000);
+</script>
+
+</body>
+</html>
