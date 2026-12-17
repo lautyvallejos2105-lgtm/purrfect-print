@@ -16,7 +16,7 @@ La otra persona solo abre el link de la tienda: no descarga nada, no importa SQL
 - **Backend:** Render Web Service (`backend/`, plan gratuito).
 - **Base de datos:** Neon PostgreSQL.
 
-> El plan gratuito de Render apaga la instancia después de 15 minutos sin tráfico (la primera visita puede tardar ~1 min en despertar). Para evitarlo se creó un monitor **UptimeRobot gratis** que hace GET a `/api/health` cada 5 minutos (monitor ID `805073864`, nombre `Purrfect Print API - keep alive`). El frontend en GitHub Pages y la base Neon quedan disponibles siempre. Para 24/7 estricto sin depender de pings externos hace falta un plan pago de Render.
+> El plan gratuito de Render apaga la instancia después de 15 minutos sin tráfico (la primera visita puede tardar ~1 min en despertar). Para evitarlo se creó un monitor **UptimeRobot gratis** que hace HEAD a `/api/health?keepalive=1` cada 5 minutos (monitor ID `805073864`, nombre `Purrfect Print API - keep alive`). El parámetro evita respuestas 502 cacheadas por el edge. El frontend en GitHub Pages y la base Neon quedan disponibles siempre. Para 24/7 estricto sin depender de pings externos hace falta un plan pago de Render.
 
 ## Configuración ya aplicada
 
