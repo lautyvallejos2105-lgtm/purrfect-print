@@ -4,7 +4,8 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/purrfect-print/',
+  // Relativo: funciona en Netlify (raíz) y en GitHub Pages (/purrfect-print/)
+  base: './',
   plugins: [
     tailwindcss(),
     react()
