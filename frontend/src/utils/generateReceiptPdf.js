@@ -147,8 +147,9 @@ export async function generateReceiptPdf(pedido) {
   doc.setFillColor(...pink);
   doc.rect(0, headerH, pageW, 2, 'F');
 
-  const logoData = (await loadCircularLogoDataUrl('/logo-kawaii.png'))
-    || (await loadCircularLogoDataUrl('/logo-kawaii.webp'));
+  const assetBase = import.meta.env.BASE_URL;
+  const logoData = (await loadCircularLogoDataUrl(`${assetBase}logo-kawaii.png`))
+    || (await loadCircularLogoDataUrl(`${assetBase}logo-kawaii.webp`));
 
   if (logoData) {
     const logoD = 24;

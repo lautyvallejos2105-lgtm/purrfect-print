@@ -97,8 +97,8 @@ const SplashScreen = ({ onComplete }) => {
           className="splash-video"
         >
           {/* WebM VP9 con canal alpha (fondo transparente real) */}
-          <source src="/videos/intro.logo.webm" type="video/webm" />
-          <source src="/videos/intro.logo.mp4" type="video/mp4" />
+          <source src={`${import.meta.env.BASE_URL}videos/intro.logo.webm`} type="video/webm" />
+          <source src={`${import.meta.env.BASE_URL}videos/intro.logo.mp4`} type="video/mp4" />
         </video>
       </div>
 

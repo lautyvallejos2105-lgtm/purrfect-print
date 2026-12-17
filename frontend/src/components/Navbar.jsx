@@ -39,7 +39,7 @@ const Navbar = ({ setCategoriaSeleccionada, setFilterPreset, filterPreset }) => 
     <nav className="navbar">
       <div className="navbar-container">
         <Link to="/" className="navbar-brand" onClick={handleHomeClick}>
-          <img src="/logo-kawaii.webp" alt="Purrfect Print Logo" className="brand-logo-img" />
+          <img src={`${import.meta.env.BASE_URL}logo-kawaii.webp`} alt="Purrfect Print Logo" className="brand-logo-img" />
           <span className="brand-title">Purrfect<span className="brand-title-accent">Print</span></span>
         </Link>
         

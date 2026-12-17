@@ -119,7 +119,7 @@ export const LoginPage = () => {
 
               {/* Logo + título */}
               <div className="lp-header">
-                <img src="/logo-kawaii.webp" alt="Purrfect Print Logo" className="lp-logo" />
+                <img src={`${import.meta.env.BASE_URL}logo-kawaii.webp`} alt="Purrfect Print Logo" className="lp-logo" />
                 <h1 className="lp-title">
                   Purrfect<span className="lp-title-accent">Print</span>
                 </h1>
