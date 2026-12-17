@@ -3,6 +3,7 @@ name: Mantener backend despierto
 on:
   schedule:
     # Render duerme el plan gratis tras 15 min sin tráfico; ping cada 5 min.
+    # Re-registrado el 2026-12-17 para asegurar que GitHub active el cron.
     - cron: '*/5 * * * *'
   workflow_dispatch:
 
