@@ -21,21 +21,33 @@ const app = express();
 // Headers de seguridad (cross-origin permitido para que el frontend cargue /uploads)
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 
-// CORS — permite localhost en dev y tu dominio de Netlify en producción
+// CORS — permite localhost en dev, GitHub Pages y Netlify en producción.
+// FRONTEND_URL puede incluir una ruta (/purrfect-print/), pero CORS compara orígenes.
+function toOrigin(value) {
+  if (!value) return null;
+  try {
+    return new URL(value).origin;
+  } catch {
+    return value;
+  }
+}
+
 const allowedOrigins = [
   'http://localhost:5174',
   'http://localhost:5173',
   'http://localhost:3000',
-  // Cuando tengas tu URL de Netlify, agrégala aquí:
-  // 'https://tu-sitio.netlify.app',
-  process.env.FRONTEND_URL, // Variable de entorno para producción
+  toOrigin(process.env.FRONTEND_URL),
 ].filter(Boolean);
 
 app.use(cors({
   origin: (origin, callback) => {
-    // Permitir requests sin origin (Postman, curl, etc.)
+    // Permitir requests sin origin (Postman, curl, healthchecks, etc.)
     if (!origin) return callback(null, true);
-    if (allowedOrigins.includes(origin) || origin.endsWith('.netlify.app')) {
+    if (
+      allowedOrigins.includes(origin) ||
+      origin.endsWith('.github.io') ||
+      origin.endsWith('.netlify.app')
+    ) {
       return callback(null, true);
     }
     callback(new Error('No permitido por CORS'));

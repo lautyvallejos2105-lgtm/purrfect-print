@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { 
   BarChart3, Clock, Package, PlusCircle, LogOut, Trash2, 
   UploadCloud, User, FileText, CheckCircle, ShieldAlert, Edit, FolderHeart
@@ -1639,14 +1639,14 @@ export const AdminDashboard = () => {
                     Compatible con <strong>banner gigante superior</strong> a ancho completo e imagen secundaria.
                   </p>
                 </div>
-                <a
-                  href="/quienes-somos"
+                <Link
+                  to="/quienes-somos"
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{ fontSize: '0.78rem', fontWeight: 700, color: '#4A3F6B', textDecoration: 'underline' }}
                 >
                   Ver página →
-                </a>
+                </Link>
               </div>
 
               <form onSubmit={handleSaveAbout} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
