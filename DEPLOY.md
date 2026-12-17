@@ -16,7 +16,7 @@ La otra persona solo abre el link de la tienda: no descarga nada, no importa SQL
 - **Backend:** Render Web Service (`backend/`, plan gratuito).
 - **Base de datos:** Neon PostgreSQL.
 
-> El plan gratuito de Render apaga la instancia después de un tiempo sin uso. La primera visita luego de eso puede tardar ~30-50 s en despertar. Para 24/7 estricto del backend hace falta un plan pago. El frontend en GitHub Pages y la base Neon quedan disponibles siempre.
+> El plan gratuito de Render apaga la instancia después de 15 minutos sin tráfico (la primera visita puede tardar ~1 min en despertar). Para evitarlo se agregó `.github/workflows/keep-alive.yml`: un ping automático cada 5 minutos al `/api/health` usando GitHub Actions (gratis en repos públicos). Es un workaround, no una garantía contractual de Render; si querés 24/7 estricto sin depender del ping, hace falta un plan pago. El frontend en GitHub Pages y la base Neon quedan disponibles siempre.
 
 ## Configuración ya aplicada
 
@@ -49,6 +49,7 @@ node create-admin.js    # crea/actualiza el usuario admin
 - `src/config.js` apunta por defecto a `https://purrfect-print-api.onrender.com`.
 - Los assets del `public/` se referencian con `import.meta.env.BASE_URL`.
 - GitHub Pages configurado con fuente **GitHub Actions**.
+- `keep-alive.yml` hace ping cada 5 min para que Render no duerma. Verificable en la pestaña Actions: workflow **Mantener backend despierto**.
 
 ## Credenciales del panel admin
 
