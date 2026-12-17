@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.example
+oracle/*.ini
+*.pem
 
 # Dependencias y builds
 node_modules/
