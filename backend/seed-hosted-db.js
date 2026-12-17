@@ -23,12 +23,20 @@ const extrasSql = `
 INSERT INTO promos (titulo, descripcion, precio, icono)
 SELECT v.titulo, v.descripcion, v.precio, v.icono
 FROM (VALUES
-  ('Etiquetas escolares', 'Personalizalas con nombre, grado y personaje favorito.', 'Desde $2.500', '🏷️'),
-  ('Planchas de stickers', 'Diseños kawaii troquelados en papel fotográfico brillante.', 'Desde $3.000', '✨'),
-  ('Agendas y cuadernos', 'Tapa dura, hojas gruesas y acabados laminados.', 'Desde $8.500', '📒'),
-  ('Combos vuelta a clases', 'Todo lo que necesitás para arrancar el año.', 'Desde $15.000', '🎒')
+  ('Etiquetas escolares', 'Personalizalas con nombre, grado y personaje favorito.', '2500', '🏷️'),
+  ('Planchas de stickers', 'Diseños kawaii troquelados en papel fotográfico brillante.', '3000', '✨'),
+  ('Agendas y cuadernos', 'Tapa dura, hojas gruesas y acabados laminados.', '8500', '📒'),
+  ('Combos vuelta a clases', 'Todo lo que necesitás para arrancar el año.', '15000', '🎒')
 ) AS v(titulo, descripcion, precio, icono)
 WHERE NOT EXISTS (SELECT 1 FROM promos);
+
+UPDATE promos SET precio = CASE titulo
+  WHEN 'Etiquetas escolares' THEN '2500'
+  WHEN 'Planchas de stickers' THEN '3000'
+  WHEN 'Agendas y cuadernos' THEN '8500'
+  WHEN 'Combos vuelta a clases' THEN '15000'
+END
+WHERE titulo IN ('Etiquetas escolares', 'Planchas de stickers', 'Agendas y cuadernos', 'Combos vuelta a clases');
 
 INSERT INTO pagina_quienes_somos (id, titulo, subtitulo, contenido, banner_url, imagen_url)
 SELECT 1,
