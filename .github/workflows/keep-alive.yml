@@ -1,0 +1,23 @@
+name: Mantener backend despierto
+
+on:
+  schedule:
+    # Render duerme el plan gratis tras 15 min sin tráfico; ping cada 5 min.
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping health
+        run: |
+          for i in 1 2 3; do
+            if curl --fail --silent --show-error --max-time 90 https://purrfect-print-api.onrender.com/api/health; then
+              echo "Backend despierto"
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "No se pudo despertar el backend"
+          exit 1
